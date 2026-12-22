@@ -6,7 +6,7 @@ const LETTERS = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'F'];
 const withBonus = (letter: string, bonus: number) => { const p = SCALES.plus[letter]; return (p > 0 ? p + bonus : 0).toFixed(1); };
 const rows = LETTERS.map((l) => [l, withBonus(l, 0), withBonus(l, DEFAULT_HONORS), withBonus(l, DEFAULT_AP)]);
 ---
-<PageLayout type="article" enOnly published="2026-10-23" modified="2026-11-03" title="Weighted GPA Scale: How Much AP & Honors Classes Add" description="A common weighted GPA scale adds +0.5 for Honors and +1.0 for AP, IB and Dual Enrollment. See what every grade is worth at each level, with examples." path="/ap-honors-gpa-weights/" heading="Weighted GPA Scale: How Much Do AP and Honors Classes Add?">
+<PageLayout type="article" enOnly published="2026-10-23" modified="2026-12-22" updated="December 22, 2026" title="Weighted GPA Scale: How Much AP & Honors Classes Add" description="A common weighted GPA scale adds +0.5 for Honors and +1.0 for AP and IB. See every grade by level, plus real rules from Florida, Texas and two districts." path="/ap-honors-gpa-weights/" heading="Weighted GPA Scale: How Much Do AP and Honors Classes Add?">
   <p>Weighted GPA rewards advanced coursework by adding bonus points. A common system is +0.5 for Honors and +1.0 for AP, IB and Dual Enrollment. Your school may differ, so always confirm in your course handbook.</p>
 
   <h2>Weighted GPA scale chart</h2>
@@ -20,19 +20,50 @@ const rows = LETTERS.map((l) => [l, withBonus(l, 0), withBonus(l, DEFAULT_HONORS
 
   <p>An F earns no bonus in this chart. An A+ usually counts the same as an A on this scale.</p>
 
+  <h2>Real weighting rules, state by state and district by district</h2>
+  <p>There is no national rule, and some of these changed in 2026. We checked each one at the linked source in December 2026.</p>
+  <div class="overflow-x-auto">
+    <table class="tbl">
+      <caption class="sr-only">Examples of official GPA weighting rules</caption>
+      <thead><tr><th scope="col">Where</th><th scope="col">Honors</th><th scope="col">AP</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.hillsboroughschools.org/page/weighted-gpa-information/" rel="noopener">Florida public schools</a></td><td class="num">+0.5</td><td class="num">+1.0</td></tr>
+        <tr><td><a href="https://www.hcpss.org/f/academics/jumpstart-educational-choices-flier.pdf" rel="noopener">Howard County, MD</a></td><td class="num">+0.5</td><td class="num">+1.0</td></tr>
+        <tr><td><a href="https://sch.portnet.org/apps/pages/gradingFAQ" rel="noopener">Schreiber High School, NY</a></td><td class="num">+0.3</td><td class="num">+0.3</td></tr>
+        <tr><td><a href="https://tea.texas.gov/educators/graduation-information/sb-1191-faq.pdf" rel="noopener">Texas public schools</a></td><td>Set by district</td><td>Set by district</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul>
+    <li><strong>Florida public schools:</strong> one statewide scale for students who enter 9th grade in 2026-27 or later. IB, AICE and dual enrollment also add 1.0. Older students stay on their district's scale.</li>
+    <li><strong>Howard County, MD:</strong> Gifted and Talented (G/T) classes also add 1.0. Only an A, B or C earns the bonus.</li>
+    <li><strong>Schreiber High School, NY:</strong> for classes from 2026-27 on. Earlier AP and Honors classes keep their +1.0.</li>
+    <li><strong>Texas public schools:</strong> starting with students who enter 7th grade in 2027-28, AP, IB, OnRamps and most dual credit classes must all get the same extra weight.</li>
+  </ul>
+
+  <h2>Same grades, three different weighted GPAs</h2>
+  <p>Take seven equal-credit classes: A, A and B in three AP classes, A and B in two Honors classes, and A's in two Regular classes. The unweighted GPA is 3.71 everywhere. The weighted GPA depends on the rule:</p>
+  <ul>
+    <li><strong>+0.3 for both Honors and AP:</strong> 3.93</li>
+    <li><strong>+0.5 for Honors, +1.0 for AP:</strong> 4.29</li>
+    <li><strong>+1.0 for both:</strong> 4.43</li>
+  </ul>
+  <p>Half a point separates the lowest and highest result, with identical report cards. That is why you should not compare weighted GPAs with a friend at another school.</p>
+
   <h2>Do Honors and AP classes boost your GPA?</h2>
   <p>They can raise your weighted GPA, but not your unweighted GPA. The size of the boost depends on how many classes you take. With six equal 1-credit classes, one AP class adds 1.0 ÷ 6 = 0.17 to your weighted GPA compared with earning the same grade in a Regular class.</p>
 
   <h2>Variations you may see</h2>
   <ul>
-    <li><strong>+0.25 / +0.75:</strong> some districts use smaller bonuses.</li>
-    <li><strong>Bonus only for passing grades:</strong> some schools add weight only to A, B and C grades.</li>
+    <li><strong>Smaller bonuses:</strong> some districts add 0.25 or 0.3 instead of 0.5 or 1.0.</li>
+    <li><strong>Bonus only for good grades:</strong> some districts, such as Howard County above, add weight only to an A, B or C.</li>
     <li><strong>Different scales:</strong> a few schools use a 6.0 or 100-point weighted scale.</li>
     <li><strong>Mixed rules:</strong> IB Standard Level, AP seminar or dual-credit classes may be weighted differently.</li>
   </ul>
 
   <h2>Is it worth taking harder classes?</h2>
-  <p>A B in an AP class (4.0 weighted) equals an A in a Regular class in weighted GPA, and colleges value the rigor. But colleges also want strong grades, so choose a challenge you can handle alongside activities and sleep.</p>
+  <p>With a +1.0 bonus, a B in AP is worth the same 4.0 as an A in a Regular class. With a +0.3 bonus it is worth 3.3, so the A in Regular wins. Your unweighted GPA drops in both cases. Pick AP for the subjects you want to study in more depth, and ask your counselor how your target colleges read it.</p>
 
   <h2>Match your school</h2>
   <p>In the <a href="/#calculator">GPA calculator</a>, pick each class level and edit the custom bonus to match your handbook. Then see the effect on your <a href="/weighted-vs-unweighted-gpa/">weighted and unweighted GPA</a>.</p>

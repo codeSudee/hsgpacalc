@@ -2,7 +2,7 @@
 // Also proves every worked example printed on the guide pages.
 import assert from 'node:assert/strict';
 import * as G from '../src/scripts/gpa.ts';
-import { PERCENT_BANDS, percentToGpa, cumulativeGpa, requiredGpa, gpaAfter } from '../src/scripts/gpa-tools.ts';
+import { PERCENT_BANDS, percentToGpa, cumulativeGpa, requiredGpa, gpaAfter, describeGpa, gpaWithBs, fillCredits } from '../src/scripts/gpa-tools.ts';
 
 const near = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-9, `${m}: ${a} vs ${b}`);
 const two = (n) => n.toFixed(2);
@@ -67,4 +67,40 @@ assert.equal(two(gpaAfter(3.0, 24, 4.0, 6)), '3.20');
 assert.equal(two(gpaAfter(3.0, 12, 4.0, 6)), '3.33');
 // good-gpa page letter equivalents
 assert.equal(G.SCALES.plus['A-'], 3.7); assert.equal(G.SCALES.plus['B+'], 3.3); assert.equal(G.SCALES.plus['C+'], 2.3); assert.equal(G.SCALES.plus['B-'], 2.7);
+// good-gpa page: lookup, A/B mix table, freshman example (6 credits a year)
+assert.deepEqual(describeGpa(3.75), { letter: 'A-', diff: 0.64 });
+assert.deepEqual(describeGpa(3.0), { letter: 'B', diff: -0.11 });
+assert.equal(describeGpa(3.11).diff, 0);
+assert.equal(describeGpa(4.1), null); assert.equal(describeGpa(-1), null); assert.equal(describeGpa(NaN), null);
+assert.equal(two(gpaWithBs(4, 1)), '3.75'); assert.equal(two(gpaWithBs(8, 2)), '3.75');
+assert.equal(two(gpaWithBs(7, 3)), '3.57'); assert.equal(two(gpaWithBs(7, 2)), '3.71');
+assert.equal(two(gpaWithBs(8, 1)), '3.88'); assert.equal(two(gpaWithBs(6, 1)), '3.83');
+assert.equal(two(gpaAfter(3.0, 6, 3.7, 18)), '3.53');
+assert.equal(two(gpaAfter(3.0, 18, 3.7, 6)), '3.18');
+// ap-honors, home (es): same grades under three weighting rules
+{
+  const cls = [mk('A', 'ap'), mk('A', 'ap'), mk('B', 'ap'), mk('A', 'hon'), mk('B', 'hon'), mk('A'), mk('A')];
+  const w = (honors, ap) => { const t = G.totals({ ...G.fresh(), honors, ap }, cls); return two(t.qw / t.cr); };
+  assert.equal(two(run(cls).u), '3.71');
+  assert.equal(w(0.3, 0.3), '3.93'); assert.equal(w(0.5, 1), '4.29'); assert.equal(w(1, 1), '4.43');
+}
+// weighted-vs-unweighted: highest weighted GPA with n AP classes out of 7
+for (let n = 0; n <= 7; n++) assert.equal(two(run(Array.from({ length: 7 }, (_, i) => mk('A', i < n ? 'ap' : 'reg'))).w), two(4 + n / 7));
+// home: semester class counted as a half credit, then wrongly as a full one
+assert.equal(two(run([mk('A'), mk('C', 'reg', 0.5)]).u), '3.33'); assert.equal(two(run([mk('A'), mk('C')]).u), '3.00');
+// gpa-scale-chart: five percentages, converted one by one and all at once
+{
+  const pc = [95, 88, 91, 84, 79], avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  assert.equal(two(avg(pc.map((p) => percentToGpa(p).points))), '3.26');
+  assert.equal(two(avg(pc.map((p) => (p >= 90 ? 4 : p >= 80 ? 3 : 2)))), '3.20');
+  assert.equal(avg(pc).toFixed(1), '87.4'); assert.equal(percentToGpa(avg(pc)).letter, 'B+');
+}
+// home: one better grade in a 1-credit class
+assert.deepEqual([6, 12, 18, 24].map((c) => two(1 / c)), ['0.17', '0.08', '0.06', '0.04']);
+assert.deepEqual([6, 12, 18, 24].map((c) => two(Math.round(30 / c) / 100)), ['0.05', '0.03', '0.02', '0.01']);
+// cumulative page: credits are optional, all or none
+assert.equal(two(cumulativeGpa(fillCredits([{ gpa: 3.4, credits: NaN }, { gpa: 3.8, credits: NaN }]))), '3.60');
+assert.equal(two(cumulativeGpa(fillCredits([{ gpa: 3.4, credits: 6 }, { gpa: 3.8, credits: 7 }]))), '3.62');
+assert.equal(fillCredits([{ gpa: 3.4, credits: 6 }, { gpa: 3.8, credits: NaN }]), null);
+assert.deepEqual(fillCredits([]), []);
 console.log('gpa-tools checks passed');

@@ -5,7 +5,7 @@ import { SCALES } from '../scripts/gpa';
 import { PERCENT_BANDS } from '../scripts/gpa-tools';
 const rows = PERCENT_BANDS.map((b) => [b.letter, b.label, SCALES.plus[b.letter].toFixed(1), SCALES.p433[b.letter].toFixed(2)]);
 ---
-<PageLayout type="article" enOnly published="2026-10-23" modified="2026-11-03" title="GPA Scale: 4.0 Grade Chart with Percent & Letter Grades" description="The 4.0 GPA scale in one chart: every letter grade and percent with its grade points, plus a percent-to-GPA converter and the 4.33 and 5.0 scales explained." path="/gpa-scale-chart/" heading="GPA Scale and Chart: Letter Grade, Percent and Points">
+<PageLayout type="article" enOnly published="2026-10-23" modified="2026-12-22" updated="December 22, 2026" title="GPA Scale: 4.0 Grade Chart with Percent & Letter Grades" description="The 4.0 GPA scale in one chart: every letter grade and percent with its grade points, plus a percent-to-GPA converter and the 4.33 and 5.0 scales explained." path="/gpa-scale-chart/" heading="GPA Scale and Chart: Letter Grade, Percent and Points">
   <p>On the standard 4.0 GPA scale, an A is worth 4.0, a B is 3.0, a C is 2.0, a D is 1.0 and an F is 0. Use this chart to convert a letter grade or percentage to grade points. Percent ranges vary by school, so treat these as one widely used version and check your handbook.</p>
 
   <div class="card not-prose mt-6 p-5" data-percent>
@@ -29,6 +29,27 @@ const rows = PERCENT_BANDS.map((b) => [b.letter, b.label, SCALES.plus[b.letter].
     <li><strong>4.33:</strong> an A+ is worth 4.33, and plus and minus grades move by about a third of a point.</li>
     <li><strong>Weighted 5.0:</strong> Honors and AP classes earn bonus points, so an A in an AP class can count as 5.0. See the <a href="/ap-honors-gpa-weights/">weighted GPA scale</a>.</li>
   </ul>
+
+  <h2>Is a 90 a 4.0 or a 3.7?</h2>
+  <p>It can be either. On the plus/minus chart above, a 90 is an A- worth 3.7. In Howard County, Maryland, the <a href="https://policy.hcpss.org/8000/8020/" rel="noopener">grading policy</a> makes any 90 to 100 an A worth 4.0, with no plus or minus. The same test score gives two different GPAs, so find your school's cutoffs before you convert.</p>
+
+  <h2>Convert each class first, then average</h2>
+  <p>A common mistake is to average your percentages and convert the result. Here are five equal-credit classes with 95, 88, 91, 84 and 79:</p>
+  <div class="overflow-x-auto">
+    <table class="tbl">
+      <caption class="sr-only">Five percentages converted to grade points on two scales</caption>
+      <thead><tr><th scope="col">Percent</th><th scope="col">Plus/minus</th><th scope="col">Letters only</th></tr></thead>
+      <tbody>
+        <tr><td class="num">95</td><td>A = 4.0</td><td>A = 4.0</td></tr>
+        <tr><td class="num">88</td><td>B+ = 3.3</td><td>B = 3.0</td></tr>
+        <tr><td class="num">91</td><td>A- = 3.7</td><td>A = 4.0</td></tr>
+        <tr><td class="num">84</td><td>B = 3.0</td><td>B = 3.0</td></tr>
+        <tr><td class="num">79</td><td>C+ = 2.3</td><td>C = 2.0</td></tr>
+        <tr><td><strong>GPA</strong></td><td class="num">3.26</td><td class="num">3.20</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The percentages average 87.4. Converting that single number gives a B+, or 3.3, which matches neither GPA. Your school converts class by class, so do the same.</p>
 
   <h2>How do I convert a 5.0 GPA to a 4.0 scale?</h2>
   <p>You cannot do it accurately by multiplying, because a 5.0 scale usually reflects bonus points for some classes and not others. Recalculate using each class's unweighted grade points instead. The <a href="/weighted-vs-unweighted-gpa/">weighted vs unweighted guide</a> shows why.</p>

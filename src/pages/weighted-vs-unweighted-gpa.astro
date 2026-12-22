@@ -2,7 +2,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import GuideCta from '../components/GuideCta.astro';
 ---
-<PageLayout type="article" enOnly published="2026-10-23" modified="2026-11-03" title="Weighted vs Unweighted GPA: What's the Difference?" description="An unweighted GPA tops out at 4.0. A weighted GPA adds points for Honors and AP. See worked examples, which one colleges use, and why you can't convert exactly." path="/weighted-vs-unweighted-gpa/" heading="Weighted vs Unweighted GPA">
+<PageLayout type="article" enOnly published="2026-10-23" modified="2026-12-22" updated="December 22, 2026" title="Weighted vs Unweighted GPA: What's the Difference?" description="An unweighted GPA tops out at 4.0. A weighted GPA adds points for Honors and AP. See worked examples, which one colleges use, and why you can't convert exactly." path="/weighted-vs-unweighted-gpa/" heading="Weighted vs Unweighted GPA">
   <p>An unweighted GPA treats every class the same and tops out at 4.0. A weighted GPA adds bonus points for harder classes such as Honors and AP, so it can go higher. Many high schools report both, and knowing the difference helps you read your own record the way a college does.</p>
 
   <h2>What is an unweighted GPA?</h2>
@@ -17,6 +17,17 @@ import GuideCta from '../components/GuideCta.astro';
     <li><strong>Unweighted:</strong> (4.0 + 3.0 + 4.0) ÷ 3 = 3.67</li>
     <li><strong>Weighted:</strong> (5.0 + 3.5 + 4.0) ÷ 3 = 4.17</li>
   </ul>
+
+  <h2>What does a 4.4 or 4.5 weighted GPA mean?</h2>
+  <p>It depends on how many advanced classes you take. This table shows the highest weighted GPA possible with seven equal-credit classes, straight A's and +1.0 for each AP class:</p>
+  <div class="overflow-x-auto">
+    <table class="tbl">
+      <caption class="sr-only">Highest possible weighted GPA by number of AP classes out of seven</caption>
+      <thead><tr><th scope="col">AP classes out of 7</th><th scope="col">Highest weighted GPA</th></tr></thead>
+      <tbody>{[0, 1, 2, 3, 4, 5, 6, 7].map((n) => <tr><td class="num">{n}</td><td class="num">{(4 + n / 7).toFixed(2)}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p>So a 4.43 can be a perfect record with three AP classes, or a record with some B's and more than three. A 5.0 needs an A in an AP class every period, which many schools do not make possible.</p>
 
   <h2>Can you convert a weighted GPA to unweighted?</h2>
   <p>Not exactly, because a weighted GPA does not show how many advanced classes are behind it. Two students with five 1-credit classes can both have a 4.60 weighted GPA:</p>

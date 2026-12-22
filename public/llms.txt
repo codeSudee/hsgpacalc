@@ -4,7 +4,7 @@
 
 ## Tools
 - [High School GPA Calculator](https://hsgpacalc.com/): the calculator, plus FAQ and what counts as a good GPA
-- [Cumulative GPA Calculator](https://hsgpacalc.com/cumulative-gpa-calculator/): combine term GPAs, weighted by credits
+- [Cumulative GPA Calculator](https://hsgpacalc.com/cumulative-gpa-calculator/): combine term GPAs, weighted by credits or averaged equally without them
 - [Raise GPA Calculator](https://hsgpacalc.com/raise-gpa-calculator/): average needed next term to reach a target GPA
 - [Calculadora de GPA (Español)](https://hsgpacalc.com/es/): Spanish version
 - [German Grade to GPA Converter](https://hsgpacalc.com/german-grade-to-gpa/): German grade (Note) ⇄ US GPA via the modified Bavarian formula, with full chart
@@ -12,7 +12,7 @@
 - [Abi-Rechner (Deutsch)](https://hsgpacalc.com/de/abi-rechner/): German Abitur grade calculator (Block I + Block II, KMK formula N = 17/3 − E/180)
 
 ## Guides
-- [What Is a Good GPA in High School?](https://hsgpacalc.com/what-is-a-good-gpa/): common GPAs compared with the 3.11 national average
+- [What Is a Good GPA in High School?](https://hsgpacalc.com/what-is-a-good-gpa/): check any GPA against the 3.11 national average, what is good for a freshman, and which A/B mixes give a 3.57, 3.71, 3.75 or 3.83
 - [How to Calculate Your High School GPA](https://hsgpacalc.com/how-to-calculate-gpa/): formula and worked examples for unweighted, weighted and cumulative GPA
 - [Weighted vs Unweighted GPA](https://hsgpacalc.com/weighted-vs-unweighted-gpa/): differences and which colleges use
 - [GPA Scale and Chart](https://hsgpacalc.com/gpa-scale-chart/): letter grade and percent to 4.0 / 4.33 points, with a percent converter

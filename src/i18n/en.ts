@@ -12,6 +12,7 @@ export const en = {
     imageAlt: 'HS GPA Calc: free high school GPA calculator for weighted and unweighted GPA',
   },
   skip: 'Skip to calculator',
+  skipMain: 'Skip to main content',
   header: { about: 'About', contact: 'Contact', toggleTheme: 'Toggle dark mode', mainNav: 'Main', language: 'Language' },
   footer: {
     nav: 'Footer',
@@ -97,7 +98,7 @@ export const en = {
   good: {
     eyebrow: 'Interpretation',
     heading: 'What is a good GPA?',
-    intro: 'Your unweighted GPA is compared against the ranges below. The row matching your result is highlighted once you enter grades.',
+    intro: 'Your unweighted GPA is compared against the ranges below. The row matching your result is highlighted once you enter grades. The ratings are our own guide, not an official standard.',
     caption: 'Unweighted GPA ranges and what they mean',
     thGpa: 'GPA',
     thRating: 'Rating',

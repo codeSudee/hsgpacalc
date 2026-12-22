@@ -42,7 +42,7 @@ export const faqs: Faq[] = [
   {
     question: 'How do I raise my GPA next semester?',
     answer:
-      'Focus on the highest-credit classes first, since they move your GPA most. Go to office hours, turn in every assignment, and retake or replace grades if your school allows it. Use the GPA calculator to set a target and see which grades you need. Remember that raising a cumulative GPA takes time, because each new semester is averaged with all past ones.',
+      'Focus on the highest-credit classes first, since they move your GPA most. Ask teachers for extra help, turn in every assignment, and retake or replace grades if your school allows it. Use the GPA calculator to set a target and see which grades you need. Remember that raising a cumulative GPA takes time, because each new semester is averaged with all past ones.',
   },
   {
     question: 'What GPA scale do colleges look at?',
@@ -83,6 +83,11 @@ export const faqsEs: Faq[] = [
       'Sí, pero solo en una escala ponderada. Los GPA no ponderados llegan como máximo a 4.0. Con el GPA ponderado, las clases AP, IB, Honores e Inscripción Dual dan puntos extra, así que un estudiante con puras A en clases avanzadas puede llegar a 4.5, 5.0 o más en escuelas con mayor ponderación. Las universidades suelen ver tu GPA ponderado junto con el contexto de tu escuela, o lo recalculan con su propia escala.',
   },
   {
+    question: '¿Cuál es el GPA más alto en high school?',
+    answer:
+      'En la escala no ponderada más común, el GPA más alto es 4.0, que equivale a puras A. Algunas escuelas dan 4.33 por una A+. En una escala ponderada que suma 1.0 punto por clase AP o IB, una A vale 5.0, pero para llegar a un GPA de 5.0 todas tus clases tendrían que ser de ese nivel. Unas pocas escuelas usan escalas ponderadas de 6.0 o de 100 puntos.',
+  },
+  {
     question: '¿Cuentan las notas de primer año (9.º grado) en mi GPA?',
     answer:
       'En la mayoría de las escuelas, sí. Tu GPA acumulado de high school incluye las notas desde 9.º grado, y las universidades normalmente revisan los cuatro años, incluido el primero. Algunas escuelas excluyen ciertas clases de middle school tomadas por crédito de high school, así que revisa tu política. La buena noticia es que una tendencia al alza en los años siguientes se nota y puede compensar un comienzo más flojo.',
@@ -95,7 +100,7 @@ export const faqsEs: Faq[] = [
   {
     question: '¿Cómo subo mi GPA el próximo semestre?',
     answer:
-      'Enfócate primero en las clases con más créditos, porque son las que más mueven tu GPA. Ve a las horas de consulta, entrega todas las tareas y repite o reemplaza notas si tu escuela lo permite. Usa la calculadora de GPA para fijar una meta y ver qué notas necesitas. Recuerda que subir un GPA acumulado toma tiempo, porque cada semestre nuevo se promedia con todos los anteriores.',
+      'Enfócate primero en las clases con más créditos, porque son las que más mueven tu GPA. Pide ayuda extra a tus maestros, entrega todas las tareas y repite o reemplaza notas si tu escuela lo permite. Usa la calculadora de GPA para fijar una meta y ver qué notas necesitas. Recuerda que subir un GPA acumulado toma tiempo, porque cada semestre nuevo se promedia con todos los anteriores.',
   },
   {
     question: '¿Qué escala de GPA miran las universidades?',

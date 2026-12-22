@@ -4,6 +4,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.hostname === 'www.hsgpacalc.com') {
+      url.protocol = 'https:';
       url.hostname = 'hsgpacalc.com';
       return Response.redirect(url.toString(), 301);
     }
@@ -11,6 +12,12 @@ export default {
     if (res.status === 404 && (url.pathname === '/es' || url.pathname.startsWith('/es/'))) {
       const page = await env.ASSETS.fetch(new URL('/es/404/', url));
       return new Response(page.body, { status: 404, headers: page.headers });
+    }
+    // Astro puts a content hash in these filenames, so browsers can keep them forever.
+    if (res.ok && url.pathname.startsWith('/_astro/')) {
+      const cached = new Response(res.body, res);
+      cached.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+      return cached;
     }
     return res;
   },

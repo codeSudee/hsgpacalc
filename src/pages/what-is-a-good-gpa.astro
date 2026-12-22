@@ -1,9 +1,12 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import GuideCta from '../components/GuideCta.astro';
+import { gpaWithBs } from '../scripts/gpa-tools';
+const mixes = [0, 1, 2, 3, 4].map((bs) => ({ bs, cells: [6, 7, 8].map((n) => gpaWithBs(n, bs).toFixed(2)) }));
 const rows = [
   ['4.0', 'Straight A', 'The top of the unweighted scale. Excellent anywhere, though selective colleges also weigh how hard your classes were.'],
   ['3.8', 'Between A- and A', 'Very strong. Well above the national average.'],
+  ['3.75', 'A-', 'Very strong. Three A\'s for every B.'],
   ['3.7', 'A-', 'Very strong. Mostly A grades with a few lower ones.'],
   ['3.5', 'Between B+ and A-', 'Strong. A mix of A and B grades, and clearly above average.'],
   ['3.3', 'B+', 'Good. Slightly above the national average.'],
@@ -12,8 +15,13 @@ const rows = [
   ['2.0', 'C', 'Well below average. Some schools set a minimum near here for activities or graduation, so check your school\'s rules.'],
 ];
 ---
-<PageLayout type="article" enOnly published="2026-11-03" updated="November 3, 2026" title="What Is a Good GPA in High School? Is 3.0, 3.5 or 3.7 Good?" description="A 3.0 or higher is generally good: the average U.S. graduate earned a 3.11. See what a 2.5, 3.0, 3.5, 3.7, 3.8 and 4.0 GPA mean, weighted and unweighted." path="/what-is-a-good-gpa/" heading="What Is a Good GPA in High School?">
+<PageLayout type="article" enOnly published="2026-11-03" modified="2026-12-22" updated="December 22, 2026" title="What Is a Good GPA in High School? Is 3.0, 3.5 or 3.75 Good?" description="A 3.0 or higher is generally good: the average U.S. graduate earned a 3.11. Check any GPA, from 2.5 to 3.75 to 4.0, and see what is good for a freshman." path="/what-is-a-good-gpa/" heading="What Is a Good GPA in High School?">
   <p>A good high school GPA is generally <strong>3.0 or higher</strong> on the unweighted 4.0 scale. U.S. high school graduates averaged a <strong>3.11</strong> in 2019, the most recent year in the federal <a href="https://nces.ed.gov/use-work/resource-library/report/statistical-analysis-report/2019-naep-high-school-transcript-study" rel="noopener">High School Transcript Study</a>. That makes a 3.0 about average and a 3.5 well above it. What counts as good for you depends on where you plan to apply.</p>
+
+  <div id="check" class="card not-prose mt-6 p-5" data-check>
+    <label class="block"><span class="lbl">Is my GPA good? Enter your unweighted GPA</span><input class="field num" type="text" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="e.g. 3.75" /></label>
+    <p class="m-0 mt-3 min-h-[130px] text-[15px] text-[var(--ink)] sm:min-h-[78px]" aria-live="polite" data-out>Your result appears here as you type.</p>
+  </div>
 
   <h2>Is my GPA good? A quick chart</h2>
   <p>These are unweighted GPAs, compared with the 3.11 national average. The ratings are our own plain-English guide, not an official standard.</p>
@@ -24,6 +32,29 @@ const rows = [
       <tbody>{rows.map((r) => <tr><td class="num">{r[0]}</td><td>{r[1]}</td><td class="min-w-[220px]">{r[2]}</td></tr>)}</tbody>
     </table>
   </div>
+
+  <h2>What is a good GPA for a freshman?</h2>
+  <p>The same yardstick applies in 9th grade: a 3.0 or higher is generally good, and a 3.5 or higher is strong. The difference is time. A freshman GPA covers few credits, so it can still move a lot.</p>
+  <p>Take a student with a 3.0 who earns a 3.7 average from then on, at 6 credits a year:</p>
+  <ul>
+    <li><strong>Starting after freshman year:</strong> three years at 3.7 bring the cumulative GPA to 3.53 by graduation.</li>
+    <li><strong>Starting after junior year:</strong> one year at 3.7 brings it to 3.18.</li>
+  </ul>
+  <p>By sophomore and junior year the number is harder to change, so check it each term with the <a href="/cumulative-gpa-calculator/">cumulative GPA calculator</a>.</p>
+
+  <h2>Is a 3.75 GPA good in high school?</h2>
+  <p>Yes. A 3.75 is 0.64 points above the national average and works out to three A's for every B. That holds for a freshman or a senior. If your 3.75 is weighted, look up your unweighted GPA too, because bonus points may be lifting it.</p>
+
+  <h2>What grades make a 3.57, 3.71 or 3.83 GPA?</h2>
+  <p>Many GPAs with odd decimals come from a simple mix of A's and B's. This table assumes every class has equal credit and your school does not use plus or minus grades.</p>
+  <div class="overflow-x-auto">
+    <table class="tbl">
+      <caption class="sr-only">Unweighted GPA by number of classes and number of B grades, with all other grades A</caption>
+      <thead><tr><th scope="col">Your grades</th><th scope="col">6 classes</th><th scope="col">7 classes</th><th scope="col">8 classes</th></tr></thead>
+      <tbody>{mixes.map((m) => <tr><td>{m.bs === 0 ? "All A's" : `${m.bs} ${m.bs === 1 ? 'B' : "B's"}, rest A's`}</td>{m.cells.map((c) => <td class="num">{c}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <p>Every GPA in the table is above the 3.11 national average. With 7 classes, turning one B into an A adds 0.14.</p>
 
   <h2>Is a 3.0 GPA good?</h2>
   <p>A 3.0 is a B average and sits just below the national average of 3.11. It is a respectable number that meets the stated minimum at many colleges. It may be below the typical admitted student at more selective ones.</p>
@@ -56,3 +87,23 @@ const rows = [
   <p>Not sure what yours is? The <a href="/#calculator">high school GPA calculator</a> shows your weighted and unweighted GPA from your classes.</p>
   <GuideCta current="/what-is-a-good-gpa/" />
 </PageLayout>
+<script>
+  import { describeGpa, NATIONAL_AVERAGE } from '../scripts/gpa-tools';
+  import { en } from '../i18n/en';
+  const box = document.querySelector<HTMLElement>('[data-check]')!;
+  const input = box.querySelector('input')!;
+  const out = box.querySelector<HTMLElement>('[data-out]')!;
+  input.addEventListener('input', () => {
+    const raw = input.value.trim();
+    if (!raw) { out.textContent = 'Your result appears here as you type.'; return; }
+    const gpa = /^\d*\.?\d+$/.test(raw) ? Number(raw) : NaN;
+    const r = describeGpa(gpa);
+    if (!r) {
+      out.textContent = gpa > 4 ? 'A GPA above 4.0 is usually weighted. Enter your unweighted GPA to compare it with the national average.' : 'Enter a GPA from 0 to 4.0.';
+      return;
+    }
+    const band = en.good.rows.find((b) => gpa >= b.min)!;
+    const gap = r.diff === 0 ? 'Equal to' : `${Math.abs(r.diff).toFixed(2)} ${r.diff > 0 ? 'above' : 'below'}`;
+    out.textContent = `${band.label}. ${gap} the ${NATIONAL_AVERAGE} national average, and closest to ${/^[AF]/.test(r.letter) ? 'an' : 'a'} ${r.letter} average. ${band.note}`;
+  });
+</script>

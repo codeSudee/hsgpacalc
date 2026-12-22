@@ -2,76 +2,50 @@
 ---
 
 <section aria-labelledby="seo-heading" class="mx-auto w-full max-w-3xl px-6 py-16 text-[15px] leading-7 text-[var(--body)]" data-scroll-reveal>
-  <h2 id="seo-heading" class="text-3xl font-semibold tracking-tight text-[var(--ink)]">
-    A free high school GPA calculator for students
-  </h2>
-  <p class="mt-4">
-    This high school GPA calculator turns your course grades into a clear number in seconds. Add your classes, pick a
-    grade and a credit value, and see your weighted and unweighted GPA side by side. It is a free GPA calculator for
-    students, with no account to create and nothing to install. Ready to start? <a href="#calculator" class="font-medium text-[var(--link)] underline-offset-4 hover:underline">Jump to the calculator</a>.
-  </p>
-
-  <h2 class="mt-12 text-2xl font-semibold tracking-tight text-[var(--ink)]">How to calculate high school GPA</h2>
-  <p class="mt-4">
-    If you have wondered how to calculate high school GPA, the process is simple. Each letter grade maps to grade
-    points on a 4.0 scale: A is 4.0, B is 3.0, C is 2.0, D is 1.0 and F is 0. Multiply the grade points by the credits
-    for each course, add those results together, then divide by your total credits. Our guide on <a href="/how-to-calculate-gpa/" class="font-medium text-[var(--link)] underline-offset-4 hover:underline">how to calculate GPA</a> has full worked examples, and the <a href="/gpa-scale-chart/" class="font-medium text-[var(--link)] underline-offset-4 hover:underline">GPA scale chart</a> lists every letter grade and percent.
-  </p>
-  <p class="mt-4">
-    For example, an A in a one-credit English class and a B in a one-credit math class give 4.0 plus 3.0, which is 7.0
-    quality points. Divide by 2 credits and your GPA is 3.5. A GPA calculator with credits does this arithmetic for
-    every course so you never have to do it by hand.
-  </p>
-
-  <h2 class="mt-12 text-2xl font-semibold tracking-tight text-[var(--ink)]">Weighted vs. unweighted GPA</h2>
-  <h3 class="mt-6 text-lg font-semibold text-[var(--ink)]">Unweighted GPA</h3>
-  <p class="mt-2">
-    An unweighted GPA calculator treats every class equally, so the maximum is 4.0 no matter how hard the course is.
-    It shows your raw performance on the standard 4.0 scale.
-  </p>
-  <h3 class="mt-6 text-lg font-semibold text-[var(--ink)]">Weighted GPA</h3>
-  <p class="mt-2">
-    A weighted GPA calculator rewards difficult courses. Many schools add 0.5 for Honors and 1.0 for AP or IB, so an A
-    in an AP class counts as 5.0. That is why a gpa calculator with AP classes matters: it lets you see how rigorous
-    coursework raises your average above 4.0. Weighting policies differ by school, so check your handbook if you are unsure. See <a href="/weighted-vs-unweighted-gpa/" class="font-medium text-[var(--link)] underline-offset-4 hover:underline">weighted vs unweighted GPA</a> and <a href="/ap-honors-gpa-weights/" class="font-medium text-[var(--link)] underline-offset-4 hover:underline">how much AP and Honors add</a> for details.
-  </p>
-
-  <h2 class="mt-12 text-2xl font-semibold tracking-tight text-[var(--ink)]">What you can do with this calculator</h2>
+  <h2 id="seo-heading" class="text-3xl font-semibold tracking-tight text-[var(--ink)]">How to get an accurate GPA from this calculator</h2>
+  <p class="mt-4">Schools calculate GPA in different ways, so the default settings may not match yours. Your school handbook or course catalog answers these three questions. Set them once and your result should land close to your transcript.</p>
   <ul class="mt-4 list-disc space-y-2 pl-6 marker:text-[var(--mute)]">
-    <li>Enter as many courses as you need, with letter grades and credit hours.</li>
-    <li>Mark classes as Regular, Honors or AP to get an accurate weighted result.</li>
-    <li>Compare weighted and unweighted GPA on a 4.0 scale at the same time.</li>
-    <li>Build a cumulative GPA calculator high school view across semesters and years.</li>
-    <li>Test what-if scenarios before report cards arrive.</li>
+    <li><strong>Does your school use plus and minus grades?</strong> If an A- counts as 3.7, choose Plus / Minus. If every A counts as 4.0, choose Letters Only. If an A+ is worth 4.33, choose 4.33 Scale.</li>
+    <li><strong>How much do Honors and AP classes add?</strong> We start with +0.5 and +1.0. Open "Level bonuses and previous GPA" to change them. <a href="/ap-honors-gpa-weights/" class="font-medium text-[var(--link)] underline underline-offset-4">Real district rules</a> range from +0.3 to +1.0 for the same AP class.</li>
+    <li><strong>Which classes count?</strong> Some schools leave out Pass/Fail or PE. Exclude any class your school does not count.</li>
   </ul>
 
+  <h2 class="mt-12 text-2xl font-semibold tracking-tight text-[var(--ink)]">How to calculate high school GPA</h2>
+  <p class="mt-4">Turn each letter grade into points (A is 4.0, B is 3.0, C is 2.0, D is 1.0 and F is 0), multiply by the credits for that class, add everything up, and divide by your total credits. An A in a one-credit English class and a B in a one-credit math class give 7.0 points over 2 credits, so the GPA is 3.5.</p>
+  <p class="mt-4">Our guide on <a href="/how-to-calculate-gpa/" class="font-medium text-[var(--link)] underline underline-offset-4">how to calculate GPA</a> works through a full schedule, and the <a href="/gpa-scale-chart/" class="font-medium text-[var(--link)] underline underline-offset-4">GPA scale chart</a> converts percentages.</p>
+
+  <h2 class="mt-12 text-2xl font-semibold tracking-tight text-[var(--ink)]">How much can one better grade raise your GPA?</h2>
+  <p class="mt-4">It depends on how many credits you already have. This table shows what happens to your unweighted GPA when you raise the grade in one 1-credit class:</p>
+  <div class="mt-4 overflow-x-auto">
+    <table class="tbl">
+      <caption class="sr-only">Effect of one better grade by total credits</caption>
+      <thead><tr><th scope="col">Total credits</th><th scope="col">B to A</th><th scope="col">A- to A</th></tr></thead>
+      <tbody>
+        <tr><td class="num">6</td><td class="num">+0.17</td><td class="num">+0.05</td></tr>
+        <tr><td class="num">12</td><td class="num">+0.08</td><td class="num">+0.03</td></tr>
+        <tr><td class="num">18</td><td class="num">+0.06</td><td class="num">+0.02</td></tr>
+        <tr><td class="num">24</td><td class="num">+0.04</td><td class="num">+0.01</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-4">With 24 credits, about four years of classes, turning a B into an A adds only 0.04. Early on, one grade moves your GPA more because there are fewer credits to average. By graduation, every 1-credit class counts the same. To see what a goal would take, use the <a href="/raise-gpa-calculator/" class="font-medium text-[var(--link)] underline underline-offset-4">raise GPA calculator</a>.</p>
+
+  <h2 class="mt-12 text-2xl font-semibold tracking-tight text-[var(--ink)]">Weighted vs. unweighted GPA</h2>
+  <p class="mt-4">Your unweighted GPA tops out at 4.0 and treats every class the same. Your weighted GPA adds points for harder classes, so it can pass 4.0. The calculator shows both, because colleges and scholarships do not all use the same one. Read <a href="/weighted-vs-unweighted-gpa/" class="font-medium text-[var(--link)] underline underline-offset-4">weighted vs unweighted GPA</a> to see what a 4.4 or 4.5 really says about a schedule.</p>
+
   <h2 class="mt-12 text-2xl font-semibold tracking-tight text-[var(--ink)]">Cumulative GPA across semesters</h2>
-  <p class="mt-4">
-    Your cumulative GPA is the average across every term you have completed, weighted by credits. To track it, add
-    your courses from each semester into the same list. Because the calculation uses credits, a full-year class counts
-    more than a half-credit elective, which mirrors how most transcripts work. Freshmen can see where they stand early,
-    while juniors and seniors can estimate their GPA before sending college applications. If you already know each term's GPA, the <a href="/cumulative-gpa-calculator/" class="font-medium text-[var(--link)] underline-offset-4 hover:underline">cumulative GPA calculator</a> combines them directly.
-  </p>
+  <p class="mt-4">Add a year for each grade level and the calculator shows a GPA for that year plus a cumulative GPA across all of them. If you already know your GPA for each term, the <a href="/cumulative-gpa-calculator/" class="font-medium text-[var(--link)] underline underline-offset-4">cumulative GPA calculator</a> combines them without entering every class again, with or without credits.</p>
+  <p class="mt-4">Once you have your number, <a href="/what-is-a-good-gpa/" class="font-medium text-[var(--link)] underline underline-offset-4">check whether it is a good GPA</a> against the national average.</p>
 
-  <h2 class="mt-12 text-2xl font-semibold tracking-tight text-[var(--ink)]">Tips for raising your GPA</h2>
-  <p class="mt-4">
-    Early grades carry the same credit weight as later ones, but they leave less room to recover as time passes. Aim
-    to improve in your highest-credit courses first, since they move the average most. Try different grades in the
-    calculator to find out how much a single B+ to A change would help. Colleges also look at course rigor, so a
-    balanced schedule of challenging classes often matters as much as a perfect 4.0. The <a href="/raise-gpa-calculator/" class="font-medium text-[var(--link)] underline-offset-4 hover:underline">raise GPA calculator</a> shows the average you need to reach a goal, and our guide explains <a href="/what-is-a-good-gpa/" class="font-medium text-[var(--link)] underline-offset-4 hover:underline">what counts as a good GPA</a>.
-  </p>
+  <h2 class="mt-12 text-2xl font-semibold tracking-tight text-[var(--ink)]">Five mistakes that give you the wrong GPA</h2>
+  <ul class="mt-4 list-disc space-y-2 pl-6 marker:text-[var(--mute)]">
+    <li><strong>Averaging your yearly GPAs.</strong> A 3.40 on 6 credits and a 3.80 on 7 credits make a 3.62, not a 3.60, because the second year has more credits.</li>
+    <li><strong>Counting a semester class as a full credit.</strong> An A in a 1-credit class and a C in a 0.5-credit class average 3.33. If you give both 1 credit, you get 3.00.</li>
+    <li><strong>Multiplying a weighted GPA by 0.8.</strong> A 4.60 would become 3.68, but the real unweighted GPA could be 3.80 or 3.60. Recalculate from your grades.</li>
+    <li><strong>Using another school's percent cutoffs.</strong> A 90 is an A- at one school and a plain A at another. See <a href="/gpa-scale-chart/" class="font-medium text-[var(--link)] underline underline-offset-4">how a 90 converts on each scale</a>.</li>
+    <li><strong>Putting an estimate on an application.</strong> When a form asks for your GPA, copy the number from your transcript. Use this calculator to plan and to spot errors you can raise with your counselor.</li>
+  </ul>
 
-  <h2 class="mt-12 text-2xl font-semibold tracking-tight text-[var(--ink)]">Private, fast and always free</h2>
-  <p class="mt-4">
-    Your grades stay in your browser. We do not ask for an email address or store your courses on a server, and the
-    tool is a free GPA calculator today and tomorrow. It works on phones, tablets and laptops, so you can check your
-    numbers wherever you are.
-  </p>
-  <p class="mt-4">
-    Have a question about scales, plus and minus grades or rounding? Read the{" "}
-    <a href="#faq" class="font-medium text-[var(--link)] underline-offset-4 hover:underline">frequently asked questions</a>,
-    or head back to the{" "}
-    <a href="#calculator" class="font-medium text-[var(--link)] underline-offset-4 hover:underline">high school GPA calculator</a>{" "}
-    and run your numbers now.
-  </p>
+  <h2 class="mt-12 text-2xl font-semibold tracking-tight text-[var(--ink)]">Your grades stay on your device</h2>
+  <p class="mt-4">Your classes are saved in your own browser, not on a server, and there is no account to create. If you use Copy Link, your grades are stored inside the link itself, so share it only with people you trust.</p>
 </section>

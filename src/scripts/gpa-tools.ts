@@ -1,5 +1,5 @@
 // Pure math for the standalone GPA tools and the scale chart. No DOM. Tested by scripts/gpa-tools.test.mjs.
-import { SCALES } from './gpa.ts';
+import { SCALES, letterFor } from './gpa.ts';
 
 /** Percent bands for the plus/minus chart, best first. `min` is the lowest whole percent in the band. */
 export const PERCENT_BANDS = [
@@ -23,6 +23,25 @@ export function percentToGpa(percent: number) {
   const p = Math.round(percent);
   const band = PERCENT_BANDS.find((b) => p >= b.min)!;
   return { letter: band.letter, points: SCALES.plus[band.letter], points433: SCALES.p433[band.letter] };
+}
+
+/** Average unweighted GPA of U.S. high school graduates (federal High School Transcript Study, 2019). */
+export const NATIONAL_AVERAGE = 3.11;
+
+/** Closest letter grade and distance from the national average for an unweighted GPA, or null if it is not on the 4.0 scale. */
+export function describeGpa(gpa: number) {
+  if (!Number.isFinite(gpa) || gpa < 0 || gpa > 4) return null;
+  return { letter: letterFor('plus', gpa), diff: Math.round((gpa - NATIONAL_AVERAGE) * 100) / 100 };
+}
+
+/** Unweighted GPA for equal-credit classes where `bs` of them are B's and the rest A's. */
+export const gpaWithBs = (classes: number, bs: number) => (4 * classes - bs) / classes;
+
+/** Credits are optional: if no term has any (NaN), each term counts equally. Null when only some terms have them. */
+export function fillCredits(terms: Term[]): Term[] | null {
+  const blank = terms.filter((t) => Number.isNaN(t.credits)).length;
+  if (!blank) return terms;
+  return blank === terms.length ? terms.map((t) => ({ ...t, credits: 1 })) : null;
 }
 
 export type Term = { gpa: number; credits: number };

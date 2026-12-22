@@ -13,6 +13,7 @@ export const es: Dict = {
     imageAlt: 'HS GPA Calc: calculadora de GPA de high school gratis, ponderado y no ponderado',
   },
   skip: 'Ir a la calculadora',
+  skipMain: 'Ir al contenido principal',
   header: { about: 'Acerca de', contact: 'Contacto', toggleTheme: 'Cambiar modo oscuro', mainNav: 'Principal', language: 'Idioma' },
   footer: {
     nav: 'Pie de página',
@@ -95,7 +96,7 @@ export const es: Dict = {
   good: {
     eyebrow: 'Interpretación',
     heading: '¿Qué es un buen GPA?',
-    intro: 'Tu GPA no ponderado se compara con los rangos de abajo. La fila que coincide con tu resultado se resalta cuando ingresas tus notas.',
+    intro: 'Tu GPA no ponderado se compara con los rangos de abajo. La fila que coincide con tu resultado se resalta cuando ingresas tus notas. Los niveles son nuestra propia guía, no un estándar oficial.',
     caption: 'Rangos de GPA no ponderado y su significado',
     thGpa: 'GPA',
     thRating: 'Nivel',

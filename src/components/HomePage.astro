@@ -31,10 +31,10 @@ const nav = [
         <svg class="float-icon bottom-[10%] left-[12%] hidden size-14 md:block" style="animation-duration:10s;animation-delay:-7s" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 14c-5-4-12-5-19-4v27c7-1 14 0 19 4 5-4 12-5 19-4V10c-7-1-14 0-19 4ZM24 14v27"/></svg>
       </div>
       <div class="wrap py-12 text-center md:py-20">
-        <p class="eyebrow m-0" data-hero>{t.home.eyebrow}</p>
-        <h1 class="mx-auto mt-4 max-w-[16ch]" data-hero>{t.home.h1}</h1>
-        <p class="mx-auto mt-4 mb-0 max-w-[58ch] text-base leading-6" data-hero>{t.home.lead}</p>
-        <nav aria-label={t.home.pagesNav} class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm" data-hero>
+        <p class="eyebrow hero-rise m-0">{t.home.eyebrow}</p>
+        <h1 class="mx-auto mt-4 max-w-[16ch] hero-rise">{t.home.h1}</h1>
+        <p class="mx-auto mt-4 mb-0 max-w-[58ch] text-base leading-6 hero-rise">{t.home.lead}</p>
+        <nav aria-label={t.home.pagesNav} class="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm hero-rise">
           {nav.map((l) => <a href={localePath(lang, l.path)}>{l.label}</a>)}
         </nav>
       </div>
@@ -51,10 +51,4 @@ const nav = [
 
   <SiteFooter />
 
-  <script>
-    import { gsap } from 'gsap';
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.from('[data-hero]', { opacity: 0, y: 14, duration: 0.6, stagger: 0.1, ease: 'power3.out', clearProps: 'all' });
-    }
-  </script>
 </Layout>
