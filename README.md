@@ -4,8 +4,6 @@ A free high school GPA calculator. It works out weighted and unweighted GPA by y
 
 **Live site:** [hsgpacalc.com](https://hsgpacalc.com)
 
-![HS GPA Calc](https://raw.githubusercontent.com/codeSudee/codeSudee/main/assets/sites/hsgpacalc.webp)
-
 ## What it does
 
 - Handles Regular, Honors, AP, IB and Dual Enrollment classes, with bonus points you can change to match your school
