@@ -1,43 +1,45 @@
-# Astro Starter Kit: Minimal
+# HS GPA Calc
 
-```sh
-npm create astro@latest -- --template minimal
+A free high school GPA calculator. It works out weighted and unweighted GPA by year and overall, and an owl reacts to the result.
+
+**Live site:** [hsgpacalc.com](https://hsgpacalc.com)
+
+![HS GPA Calc](https://raw.githubusercontent.com/codeSudee/codeSudee/main/assets/sites/hsgpacalc.webp)
+
+## What it does
+
+- Handles Regular, Honors, AP, IB and Dual Enrollment classes, with bonus points you can change to match your school
+- Three scales: plus/minus, letters only, and 4.33
+- Adds a previous cumulative GPA to the classes you enter
+- Tells you the average you need to reach a target GPA
+- Converts between US GPA and German grades
+- English and Spanish versions of the calculator, plus two German pages, including an [Abi-Rechner](https://hsgpacalc.com/de/abi-rechner/)
+
+Grades stay in your browser. There is no sign-up.
+
+## Stack
+
+[Astro](https://astro.build), Tailwind CSS v4 and TypeScript, with GSAP for motion. It runs on Cloudflare Workers.
+
+The GPA maths is in [`src/scripts/gpa.ts`](src/scripts/gpa.ts), with no DOM code in it, so the tests can run it directly.
+
+## Run it locally
+
+You need Node 22.12 or newer.
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Checks for the maths:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+node scripts/gpa.test.mjs
+node scripts/gpa-tools.test.mjs
+node scripts/abi.test.mjs
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Found a wrong number?
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+[Open an issue](https://github.com/codeSudee/hsgpacalc/issues) with the classes you entered and the GPA you expected.
